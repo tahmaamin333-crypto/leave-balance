@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<title>حساب رصيد الاجازات للعاملين بالتربية والتعليم</title>
+<style>
+:root{--v:#6d28d9;--p:#db2777;--g:#059669;--cy:#0891b2;--ink:#171233;--mut:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Naskh Arabic","Droid Arabic Naskh","Segoe UI",Roboto,sans-serif;background:#f5f3ff;color:var(--ink);font-size:19px;line-height:1.6;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(140deg,#6d28d9,#a21caf 55%,#db2777);color:#fff;padding:22px 18px 30px;border-radius:0 0 28px 28px;text-align:center;box-shadow:0 8px 24px #6d28d955}
+header .logo{font-size:34px;line-height:1}
+header h1{margin:4px 0 0;font-size:26px;line-height:1.35;font-weight:800}
+header p{margin:4px 0 0;font-size:16px;opacity:.92}
+main{padding:16px 14px 28px;margin-top:-14px;max-width:560px;margin-left:auto;margin-right:auto}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 16px #1e1b4b14;border:1px solid #eee;margin-bottom:14px}
+.seg{display:flex;gap:10px;background:#f3f4f6;border-radius:16px;padding:6px;margin-bottom:6px}
+.seg button{flex:1;border:0;background:transparent;color:#4b5563;font-family:inherit;font-size:19px;font-weight:700;padding:12px 6px;border-radius:12px;transition:.15s}
+.seg button.on{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 4px 10px #7c3aed55}
+label{display:block;font-weight:700;font-size:19px;margin:14px 0 6px;color:#4c1d95}
+label .opt{font-weight:400;font-size:15px;color:var(--mut)}
+input{width:100%;font-size:20px;padding:13px 14px;border:2px solid #ddd6fe;border-radius:14px;background:#faf5ff;color:#111;font-family:inherit;min-height:54px}
+input:focus{outline:none;border-color:var(--p);background:#fff}
+.hint{font-size:15px;color:var(--mut);margin-top:6px;line-height:1.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1.5px solid #ddd6fe;background:#fff;color:#5b21b6;font-family:inherit;font-size:15px;font-weight:700;padding:8px 12px;border-radius:999px}
+.chip:active{background:#ede9fe}
+button.go{width:100%;margin-top:20px;padding:17px;font-size:23px;font-weight:800;font-family:inherit;color:#fff;border:0;border-radius:16px;background:linear-gradient(135deg,#059669,#0891b2);box-shadow:0 6px 16px #0891b255}
+button.sec{width:100%;margin-top:10px;padding:13px;font-size:18px;font-weight:700;font-family:inherit;color:#7c3aed;border:2px solid #ddd6fe;border-radius:14px;background:#fff}
+button.ghost{width:100%;padding:14px;font-size:18px;font-weight:700;font-family:inherit;color:#374151;border:0;border-radius:14px;background:#f3f4f6}
+button:active{transform:scale(.99)}
+.res{background:linear-gradient(150deg,#7c3aed,#db2777);color:#fff;text-align:center;border:0;box-shadow:0 8px 22px #db277755}
+.res .who{font-size:17px;opacity:.92;margin-bottom:2px}
+.res .num{font-size:54px;font-weight:800;line-height:1.15;letter-spacing:-1px}
+.res .unit{font-size:19px;opacity:.95}
+.res .badge{display:inline-block;background:#ffffff2e;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;margin-bottom:8px}
+.money{background:linear-gradient(150deg,#059669,#0891b2);color:#fff;text-align:center;border:0}
+.money .num2{font-size:38px;font-weight:800;line-height:1.2}
+.money small{font-size:16px;opacity:.95}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px dashed #e5e7eb;font-size:17px}
+.row:last-child{border-bottom:0}
+.row span{color:#374151}
+.row b{color:#be185d;white-space:nowrap;font-size:19px}
+.row small{display:block;color:#9ca3af;font-size:14px;font-weight:400;margin-top:2px}
+.tot{background:#f5f3ff;border-radius:12px;padding:10px 12px;margin-top:8px}
+.note{background:#fff7ed;border-right:5px solid #f59e0b;padding:11px 12px;border-radius:12px;margin-top:10px;font-size:16px;line-height:1.6}
+.inf{background:#eff6ff;border-right:5px solid #3b82f6;padding:11px 12px;border-radius:12px;margin-top:10px;font-size:16px;line-height:1.6}
+.err{background:#fef2f2;color:#b91c1c;font-weight:700;text-align:center;border:1px solid #fecaca}
+.sig{text-align:center;font-size:19px;line-height:1.8;background:linear-gradient(135deg,#fef3c7,#fce7f3);border:0}
+.sig b{font-size:24px;color:#7c3aed;display:block;margin:2px 0}
+.sig a{color:#be185d;font-weight:800;text-decoration:none;direction:ltr;unicode-bidi:embed;display:inline-block}
+.sig2{text-align:center;font-size:19px;line-height:1.8;background:linear-gradient(135deg,#d1fae5,#e0f2fe);border:0}
+.sig2 b{font-size:23px;color:#0f766e;display:block}
+.yrs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.yrs small{display:block;font-size:13px;color:#6b7280;text-align:center}.yrs select{width:100%;font-size:15px;font-family:inherit;padding:10px 4px;min-height:48px;border:2px solid #ddd6fe;border-radius:14px;background:#faf5ff}.yrs input{padding:10px 4px;text-align:center;font-size:20px;min-height:48px}
+.law h3{margin:2px 0 10px;font-size:20px;color:#4c1d95}
+.law ul{margin:0;padding:0 18px 0 0;font-size:16px;line-height:1.75;color:#374151}
+.law li{margin-bottom:9px}
+.law .src{font-size:14px;color:var(--mut);margin-top:10px;line-height:1.6}
+</style></head><body>
+<header><div class="logo">🌴</div><h1>حساب رصيد الإجازات</h1><p>للعاملين بالتربية والتعليم — معلم / إداري</p></header>
+<main>
+<div class="card">
+ <div class="seg"><button id="bt" class="on" onclick="setType('t')">👩‍🏫 معلم</button><button id="ba" onclick="setType('a')">🗂️ إداري</button></div>
+ <label for="nm">👤 اسم الموظف <span class="opt">(اختياري)</span></label>
+ <input id="nm" type="text" placeholder="اكتب اسم الموظف" autocomplete="off">
+ <div id="bdw" style="display:none"><label for="bd">🎂 تاريخ الميلاد</label><input id="bd" type="date"></div>
+ <label for="st">🏢 تاريخ استلام العمل</label><input id="st" type="date">
+ <div id="enw" style="display:none"><label for="en">📅 الرصيد حتى تاريخ</label><input id="en" type="date" value="2017-06-30">
+  <div class="chips"><button class="chip" onclick="setEnd('2016-11-01')">2/11/2016 تاريخ القانون</button><button class="chip" onclick="setEnd('2017-06-30')">30/6/2017 (الافتراضي)</button></div>
+  <div class="hint">الافتراضي 30/6/2017</div></div>
+ <div id="tgw"><label>📚 أيام الإجازة لكل سنة (حسب درجة المعلم)</label>
+ <div class="hint">اختار درجة المعلم في كل سنة، لخمس سنوات متتالية من 1/10/2010، ثم السنة الأخيرة 1/10/2015 لـ 30/6/2016. أيام الإجازة بتتحسب من الدرجة. الاختيار الافتراضي (معلم أول أ ×2 ثم معلم خبير) هو اللي بيطابق مثال الشيت</div>
+ <div class="yrs"><div><small>2010/11</small><select id="y1"><option value="30">معلم مساعد — 30 يوم</option><option value="30">معلم — 30 يوم</option><option value="30">معلم أول — 30 يوم</option><option value="35" selected>معلم أول (أ) — 35 يوم</option><option value="40">معلم خبير — 40 يوم</option><option value="45">كبير معلمين — 45 يوم</option></select></div><div><small>2011/12</small><select id="y2"><option value="30">معلم مساعد — 30 يوم</option><option value="30">معلم — 30 يوم</option><option value="30">معلم أول — 30 يوم</option><option value="35" selected>معلم أول (أ) — 35 يوم</option><option value="40">معلم خبير — 40 يوم</option><option value="45">كبير معلمين — 45 يوم</option></select></div><div><small>2012/13</small><select id="y3"><option value="30">معلم مساعد — 30 يوم</option><option value="30">معلم — 30 يوم</option><option value="30">معلم أول — 30 يوم</option><option value="35">معلم أول (أ) — 35 يوم</option><option value="40" selected>معلم خبير — 40 يوم</option><option value="45">كبير معلمين — 45 يوم</option></select></div><div><small>2013/14</small><select id="y4"><option value="30">معلم مساعد — 30 يوم</option><option value="30">معلم — 30 يوم</option><option value="30">معلم أول — 30 يوم</option><option value="35">معلم أول (أ) — 35 يوم</option><option value="40" selected>معلم خبير — 40 يوم</option><option value="45">كبير معلمين — 45 يوم</option></select></div><div><small>2014/15</small><select id="y5"><option value="30">معلم مساعد — 30 يوم</option><option value="30">معلم — 30 يوم</option><option value="30">معلم أول — 30 يوم</option><option value="35">معلم أول (أ) — 35 يوم</option><option value="40" selected>معلم خبير — 40 يوم</option><option value="45">كبير معلمين — 45 يوم</option></select></div><div><small>2015/16 (9 شهور)</small><select id="y6"><option value="30">معلم مساعد — 30 يوم</option><option value="30">معلم — 30 يوم</option><option value="30">معلم أول — 30 يوم</option><option value="35">معلم أول (أ) — 35 يوم</option><option value="40" selected>معلم خبير — 40 يوم</option><option value="45">كبير معلمين — 45 يوم</option></select></div></div></div>
+ <div class="hint"><b>أيام الإجازة حسب الدرجة (قانون 155/2007، فتوى مجلس الدولة 2024 ص3-4):</b> معلم مساعد / معلم / معلم أول: 30 يوم، معلم أول (أ): 35، معلم خبير: 40، كبير معلمين: 45.</div>
+ <label for="wg">💰 الأجر الشهري <span class="opt">(اختياري)</span></label>
+ <input id="wg" type="number" inputmode="decimal" placeholder="الأجر الأساسي + العلاوات" autocomplete="off">
+ <div class="hint">لو كتبته هيظهر مقابل الرصيد بالجنيه: الأجر ÷ 30 × عدد الأيام</div>
+ <button class="go" onclick="go()">احسب الرصيد</button>
+ <button class="sec" onclick="demo()">🧮 جرّب مثال من الشيت</button>
+</div>
+<div id="out"></div>
+<div class="card"><button class="ghost" onclick="law()">📖 القواعد القانونية اللي البرنامج مبني عليها</button>
+<div id="lawbox" class="law" style="display:none">
+<h3>الأساس القانوني</h3>
+<ul>
+<li>قانون الخدمة المدنية 81 لسنة 2016 (م71) ولائحته التنفيذية (م186)، وقرار وزير المالية 199 لسنة 2017، والدوريات 74 و88 لسنة 2017 ودورية 37 لسنة 2020.</li>
+<li>الرصيد المستحق هو الإجازات الاعتيادية المتراكمة <b>حتى 2/11/2016</b> (تاريخ العمل بالقانون)، ويتحسب على الأجر الأساسي + العلاوات الخاصة في التاريخ ده.</li>
+<li>سلّم الاستحقاق قبل القانون (قانون 47 لسنة 1978 م65): 15 يوم أول سنة، 21 يوم لكل سنة بعدها، 30 يوم بعد 10 سنوات خدمة، 45 يوم بعد تجاوز سن الخمسين.</li>
+<li>الشهر 30 يوم والسنة 360 يوم، مؤكد بأحكام القضاء الإداري.</li>
+<li>حد 789 يوم (قرار 199/2017 م3 بند 3): الفتوى (7/11/2019) انتهت لعدم مشروعية هذا البند، ودورية 37 لسنة 2020 ذكرت موافقة وزير المالية على الفتوى. البرنامج ما بيطبّقش الحد ده، والتطبيق النهائي للجهة المختصة.</li>
+<li>الرصيد المرحّل بعد القانون: في حدود ثلاث سنوات كحد أقصى لو السلطة المختصة رفضت طلب الإجازة (الدليل الموحد 2020).</li>
+<li>القيمة النقدية = المبلغ المستحق شهريًا ÷ 30 × عدد الأيام.</li>
+</ul>
+<div class="src">المصدر: «التأصيل القانوني لصرف المقابل النقدي لرصيد الإجازات» — ريشو 2020 (36 صفحة). البرنامج آلة حسابية مساعدة، والرأي النهائي للجهة المختصة.</div>
+</div></div>
+<div class="card sig">مع تحياتي<b>أمين سيد أمين</b><a href="tel:01111201009">📞 01111201009</a></div>
+<div class="card sig2">مع تحيات<b>إدارة العياط التعليمية</b></div>
+</main>
+<script src="calc.js"></script>
+<script>
+var TYPE='t';
+function $(i){return document.getElementById(i)}
+function f(n){return (Math.round(n*1000)/1000).toString()}
+function money(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+function dstr(o){return o.y+' سنة و '+o.m+' شهر و '+o.d+' يوم'}
+function setType(t){TYPE=t;$('bt').className=t=='t'?'on':'';$('ba').className=t=='a'?'on':'';
+ $('bdw').style.display=t=='a'?'block':'none';$('enw').style.display=t=='a'?'block':'none';$('tgw').style.display=t=='t'?'block':'none';
+ $('out').innerHTML='';window.scrollTo({top:0,behavior:'smooth'})}
+function setEnd(v){$('en').value=v}
+function law(){var b=$('lawbox');b.style.display=b.style.display=='none'?'block':'none'}
+function esc(x){return x.replace(/[<>&]/g,'')}
+function go(){
+ var o=$('out'),nm=esc($('nm').value).trim(),wage=parseFloat($('wg').value);
+ if(!$('st').value||(TYPE=='a'&&(!$('bd').value||!$('en').value))){o.innerHTML='<div class="card err">كمّل البيانات المطلوبة الأول</div>';o.scrollIntoView({behavior:'smooth'});return}
+ var r= TYPE=='a' ? calc($('st').value,$('bd').value,$('en').value) : calcTeacher($('st').value,[1,2,3,4,5].map(function(i){return parseFloat($('y'+i).value)||0}),parseFloat($('y6').value)||0);
+ if(r.error){o.innerHTML='<div class="card err">'+r.error+'</div>';o.scrollIntoView({behavior:'smooth'});return}
+ var h='<div class="card res"><div class="badge">'+(TYPE=='a'?'حساب إداري':'حساب معلم')+'</div>'
+  +(nm?'<div class="who">الرصيد المستحق لـ '+nm+'</div>':'<div class="who">الرصيد المستحق</div>')
+  +'<div class="num">'+f(r.total)+'</div><div class="unit">يوم</div></div>';
+ if(wage>0){h+='<div class="card money"><small>القيمة النقدية التقديرية</small><div class="num2">'+money(cash(wage,r.total))+' جنيه</div><small>'+money(wage)+' ÷ 30 × '+f(r.total)+'</small></div>'}
+ h+='<div class="card">';
+ if(TYPE=='a'){
+  h+='<div class="row"><span>مدة الخدمة حتى '+$('en').value.split('-').reverse().join('/')+'</span><b>'+dstr(r.service)+'</b></div>'
+   +'<div class="row"><span>السن</span><b>'+dstr(r.age)+'</b></div>'
+   +'<div class="row"><span>أول 10 سنوات<small>15 يوم أول سنة + 21 يوم لكل سنة بعدها</small></span><b>'+f(r.seg1)+'</b></div>'
+   +'<div class="row"><span>من 10 سنوات لحد سن 50<small>30 يوم للسنة'+(r.p3?' — '+dstr(r.p3):'')+'</small></span><b>'+f(r.seg3)+'</b></div>'
+   +'<div class="row"><span>بعد سن الخمسين<small>45 يوم للسنة'+(r.p4?' — '+dstr(r.p4):'')+'</small></span><b>'+f(r.seg4)+'</b></div>';
+ }else{
+  h+='<div class="row"><span>مدة الخدمة حتى 30/6/2016</span><b>'+dstr(r.service)+'</b></div>'
+   +'<div class="row"><span>أول 10 سنوات<small>15 يوم أول سنة + 21 يوم لكل سنة بعدها</small></span><b>'+f(r.seg1)+'</b></div>'
+   +'<div class="row"><span>من 10 سنوات لحد 30/6/2007<small>30 يوم للسنة'+(r.p3?' — '+dstr(r.p3):'')+'</small></span><b>'+f(r.seg3)+'</b></div>'
+   +'<div class="row"><span>من 1/10/2010 لـ 30/6/2016<small>الأيام اللي اتكتبت لكل سنة ÷ 3</small></span><b>'+f(r.seg4)+'</b></div>';
+ }
+ h+='<div class="tot row" style="border:0"><span><b>الإجمالي</b></span><b>'+f(r.total)+' يوم</b></div></div>';
+ (r.info||[]).forEach(function(n){h+='<div class="inf">ℹ️ '+n+'</div>'});
+ (r.notes||[]).forEach(function(n){h+='<div class="note">⚠️ '+n+'</div>'});
+ o.innerHTML=h;o.scrollIntoView({behavior:'smooth'});
+}
+function demo(){$('nm').value='مثال الشيت';$('wg').value='';
+ if(TYPE=='a'){$('st').value='1997-12-01';$('bd').value='1964-03-07';$('en').value='2017-06-30'}
+ else{$('st').value='1989-05-28'}
+ go()}
+</script></body></html>
